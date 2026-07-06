@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ШЕЙК&nbsp;№2 — густые милкшейки</title>
+<style>
+  :root{
+    --cocoa: #3a2418;
+    --cocoa-2: #55321f;
+    --cream: #f7ecd9;
+    --cream-2: #fffaf0;
+    --berry: #c23b4b;
+    --mint: #7fae8e;
+    --gold: #d9a441;
+    --line: rgba(58,36,24,0.12);
+    --shadow: 0 20px 40px -20px rgba(58,36,24,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--cocoa);
+    font-family: 'Sora', 'Segoe UI', Arial, sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  @font-face{
+    font-family:'DisplayFat';
+    src:local('Arial Black');
+  }
+  h1,h2,h3,.brand{
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight:800;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,236,217,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  .brand{
+    font-size:1.4rem;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .num{
+    background:var(--cocoa);
+    color:var(--cream-2);
+    width:34px; height:34px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1rem;
+    font-family:'Sora',sans-serif;
+  }
+  .nav-links{
+    display:flex; gap:28px; font-size:0.95rem; font-weight:600;
+  }
+  .nav-links a{position:relative; padding:4px 0;}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-2px;
+    width:0; height:2px; background:var(--berry);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .cart-btn{
+    display:flex; align-items:center; gap:8px;
+    background:var(--cocoa); color:var(--cream-2);
+    border:none; padding:10px 18px; border-radius:999px;
+    font-weight:700; font-size:0.9rem; cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .cart-btn:hover{transform:translateY(-2px); box-shadow:var(--shadow);}
+  .cart-count{
+    background:var(--berry); color:#fff; border-radius:50%;
+    min-width:20px; height:20px; font-size:0.72rem;
+    display:flex; align-items:center; justify-content:center;
+    padding:0 4px;
+  }
+  .burger{display:none; background:none; border:none; font-size:1.6rem; cursor:pointer; color:var(--cocoa);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items:center;
+    gap:40px;
+    padding:70px 24px 90px;
+    max-width:1180px;
+    margin:0 auto;
+    overflow:hidden;
+  }
+  .drip{
+    position:absolute; top:-40px; left:0; right:0; height:60px;
+    background: radial-gradient(circle at 6% 0, var(--cocoa) 0 14px, transparent 15px) repeat-x;
+    background-size: 40px 40px;
+    opacity:0.9;
+  }
+  .hero-copy .eyebrow{
+    display:inline-block;
+    color:var(--berry); font-weight:700; letter-spacing:0.14em;
+    text-transform:uppercase; font-size:0.78rem;
+    border:1px solid var(--berry); border-radius:999px;
+    padding:6px 14px; margin-bottom:22px;
+  }
+  .hero-copy h1{
+    font-size:clamp(2.4rem, 5vw, 4rem);
+    line-height:1.04;
+    color:var(--cocoa);
+  }
+  .hero-copy h1 span{color:var(--berry); font-style:italic;}
+  .hero-copy p{
+    margin-top:22px; font-size:1.08rem; max-width:460px; color:var(--cocoa-2);
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:34px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--berry); color:#fff; padding:16px 30px; border-radius:999px;
+    font-weight:700; font-size:1rem; border:none; cursor:pointer;
+    box-shadow:0 14px 30px -12px rgba(194,59,75,0.55);
+    transition:transform .2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-3px);}
+  .btn-ghost{
+    background:transparent; border:2px solid var(--cocoa); color:var(--cocoa);
+    padding:14px 28px; border-radius:999px; font-weight:700; cursor:pointer;
+  }
+  .hero-stats{display:flex; gap:34px; margin-top:44px;}
+  .hero-stats div b{display:block; font-size:1.6rem; font-family:Georgia,serif;}
+  .hero-stats div span{font-size:0.82rem; color:var(--cocoa-2);}
+
+  .hero-photo{
+    position:relative;
+    border-radius:32px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transform:rotate(2deg);
+    border:6px solid var(--cream-2);
+  }
+  .hero-photo img{width:100%; height:100%; object-fit:cover;}
+  .badge-float{
+    position:absolute; bottom:18px; left:-18px;
+    background:var(--cream-2); border-radius:20px;
+    padding:14px 18px; box-shadow:var(--shadow);
+    display:flex; align-items:center; gap:10px;
+    transform:rotate(-4deg);
+    font-weight:700; font-size:0.85rem;
+  }
+  .badge-float .dot{width:10px; height:10px; border-radius:50%; background:var(--mint);}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    background:var(--cocoa); color:var(--cream); overflow:hidden;
+    padding:14px 0; white-space:nowrap;
+  }
+  .marquee span{
+    display:inline-block; padding:0 26px; font-family:Georgia,serif; font-style:italic; font-size:1.05rem;
+    animation: scroll 22s linear infinite;
+  }
+  .marquee-track{display:flex; width:200%; animation: scroll 26s linear infinite;}
+  .marquee-track span{padding:0 30px;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:90px 24px;}
+  .section-head{max-width:640px; margin:0 auto 50px; text-align:center;}
+  .section-head .eyebrow{
+    color:var(--berry); font-weight:700; letter-spacing:0.14em; text-transform:uppercase; font-size:0.78rem;
+  }
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem); margin-top:10px;}
+  .section-head p{margin-top:14px; color:var(--cocoa-2);}
+
+  /* MENU */
+  .menu-grid{
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:26px;
+  }
+  .flavor-card{
+    background:var(--cream-2); border-radius:24px; padding:26px;
+    border:1px solid var(--line);
+    transition: transform .25s ease, box-shadow .25s ease;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .flavor-card:hover{transform:translateY(-8px); box-shadow:var(--shadow);}
+  .swatch{
+    width:100%; height:150px; border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:2.6rem;
+  }
+  .flavor-card h3{font-size:1.2rem;}
+  .flavor-card .price-row{
+    margin-top:auto; display:flex; align-items:center; justify-content:space-between;
+  }
+  .price{font-family:Georgia,serif; font-size:1.3rem; color:var(--berry);}
+  .add-btn{
+    background:var(--cocoa); color:var(--cream); border:none; border-radius:999px;
+    padding:10px 18px; font-weight:700; cursor:pointer; font-size:0.85rem;
+    transition:background .2s ease;
+  }
+  .add-btn:hover{background:var(--berry);}
+  .tag-row{display:flex; gap:6px; flex-wrap:wrap;}
+  .tag{font-size:0.7rem; background:rgba(58,36,24,0.06); padding:4px 10px; border-radius:999px; color:var(--cocoa-2);}
+
+  /* HOW IT'S MADE */
+  .made{
+    background:var(--cocoa); color:var(--cream);
+    border-radius:40px;
+    max-width:1180px; margin:0 auto; padding:70px 40px;
+    display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;
+  }
+  .made h2{color:var(--cream); font-size:clamp(1.8rem,3vw,2.4rem);}
+  .steps{margin-top:26px; display:flex; flex-direction:column; gap:22px;}
+  .step{display:flex; gap:16px;}
+  .step .num{
+    font-family:Georgia,serif; font-size:1.5rem; color:var(--gold); min-width:44px;
+  }
+  .step p{color:rgba(247,236,217,0.75); font-size:0.95rem;}
+  .made-visual{
+    background:rgba(247,236,217,0.06); border-radius:26px; padding:30px;
+    border:1px solid rgba(247,236,217,0.15);
+  }
+  .made-visual .glass{
+    width:100%; height:220px; border-radius:0 0 40px 40px;
+    background:linear-gradient(180deg, #c9a27a, #8a6142);
+    position:relative; overflow:hidden;
+  }
+  .made-visual .glass::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:38px;
+    background:var(--cream-2); border-radius:50% / 100%;
+  }
+  .made-visual .cream-swirl{
+    position:absolute; top:-14px; left:10%; right:10%; height:60px;
+    background:var(--cream-2); border-radius:50%;
+  }
+  .made-caption{margin-top:16px; text-align:center; font-size:0.8rem; color:rgba(247,236,217,0.6);}
+
+  /* REVIEWS */
+  .reviews{max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .review-card{
+    background:var(--cream-2); border-radius:20px; padding:26px; border:1px solid var(--line);
+  }
+  .stars{color:var(--gold); letter-spacing:2px; margin-bottom:12px;}
+  .review-card p{color:var(--cocoa-2); font-size:0.95rem;}
+  .reviewer{margin-top:16px; display:flex; align-items:center; gap:10px; font-weight:700; font-size:0.9rem;}
+  .avatar{width:34px; height:34px; border-radius:50%; background:var(--mint); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800;}
+
+  /* ORDER FORM */
+  .order-section{
+    background:var(--cream-2);
+    border-radius:40px;
+    max-width:1180px; margin:0 auto;
+    padding:60px 40px;
+    display:grid; grid-template-columns:1fr 1fr; gap:50px;
+  }
+  .order-summary{border-right:1px dashed var(--line); padding-right:40px;}
+  .cart-item{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 0; border-bottom:1px solid var(--line); font-size:0.95rem;
+  }
+  .cart-item .remove{cursor:pointer; color:var(--berry); font-size:0.8rem; font-weight:700; background:none; border:none;}
+  .cart-total{display:flex; justify-content:space-between; margin-top:18px; font-size:1.2rem; font-family:Georgia,serif;}
+  .empty-cart{color:var(--cocoa-2); font-size:0.9rem; padding:20px 0;}
+
+  form{display:flex; flex-direction:column; gap:14px;}
+  form label{font-size:0.82rem; font-weight:700; color:var(--cocoa-2); margin-bottom:-8px;}
+  form input, form select, form textarea{
+    padding:13px 16px; border-radius:12px; border:1px solid var(--line);
+    background:var(--cream); font-family:inherit; font-size:0.95rem; color:var(--cocoa);
+  }
+  form input:focus, form select:focus, form textarea:focus{
+    outline:2px solid var(--berry); outline-offset:1px;
+  }
+  .submit-btn{
+    margin-top:8px; background:var(--berry); color:#fff; border:none; padding:15px; border-radius:12px;
+    font-weight:700; font-size:1rem; cursor:pointer;
+  }
+  .submit-btn:disabled{opacity:0.5; cursor:not-allowed;}
+  .form-note{font-size:0.78rem; color:var(--cocoa-2);}
+  .success-msg{
+    display:none; background:rgba(127,174,142,0.15); border:1px solid var(--mint);
+    color:#2f4d38; padding:14px 16px; border-radius:12px; font-size:0.9rem;
+  }
+
+  /* FOOTER */
+  footer{background:var(--cocoa); color:rgba(247,236,217,0.7); padding:50px 24px 30px;}
+  .footer-grid{
+    max-width:1180px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px;
+  }
+  footer h4{color:var(--cream); margin-bottom:14px; font-family:Georgia,serif;}
+  footer ul{list-style:none; display:flex; flex-direction:column; gap:8px; font-size:0.9rem;}
+  .footer-bottom{
+    max-width:1180px; margin:36px auto 0; padding-top:20px; border-top:1px solid rgba(247,236,217,0.12);
+    font-size:0.78rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* CART DRAWER */
+  .overlay{
+    position:fixed; inset:0; background:rgba(58,36,24,0.5); z-index:90; opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .overlay.show{opacity:1; pointer-events:all;}
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--cocoa); color:var(--cream); padding:14px 24px; border-radius:999px;
+    font-weight:700; font-size:0.9rem; opacity:0; transition:all .3s ease; z-index:200;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (max-width: 900px){
+    .hero{grid-template-columns:1fr; padding-top:40px;}
+    .hero-photo{order:-1; transform:rotate(0);}
+    .badge-float{left:14px;}
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .menu-grid{grid-template-columns:1fr 1fr;}
+    .made{grid-template-columns:1fr; padding:40px 24px;}
+    .reviews{grid-template-columns:1fr;}
+    .order-section{grid-template-columns:1fr; padding:36px 22px;}
+    .order-summary{border-right:none; border-bottom:1px dashed var(--line); padding-right:0; padding-bottom:26px;}
+    .footer-grid{grid-template-columns:1fr; gap:26px;}
+  }
+  @media (max-width: 560px){
+    .menu-grid{grid-template-columns:1fr;}
+    .hero-stats{gap:20px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="num">2</span> Стол №2 Milkshakes</div>
+    <nav class="nav-links">
+      <a href="#menu">Меню</a>
+      <a href="#made">Как готовим</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#order">Заказ</a>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart(true)">🥤 Корзина <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Свежие • Каждый час</span>
+    <h1>Милкшейк такой густой,<br>что <span>ложка стоит</span> сама.</h1>
+    <p>Настоящее мороженое, цельное молоко и шоколад, который стекает по стенкам стакана. Без порошков и концентратов — только то, что видно на фото.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView()">Смотреть меню</button>
+      <button class="btn-ghost" onclick="document.getElementById('order').scrollIntoView()">Оформить заказ</button>
+    </div>
+    <div class="hero-stats">
+      <div><b>450 мл</b><span>в каждом стакане</span></div>
+      <div><b>7 минут</b><span>от заказа до стола</span></div>
+      <div><b>4.9 ★</b><span>средняя оценка</span></div>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="hero.jpg" alt="Два шоколадных милкшейка со взбитыми сливками и орехами на деревянном столе">
+    <div class="badge-float"><span class="dot"></span> Готовим прямо сейчас</div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>ГУСТО • ХОЛОДНО • ШОКОЛАДНО • НАТУРАЛЬНО • ГУСТО • ХОЛОДНО • ШОКОЛАДНО • НАТУРАЛЬНО •</span>
+    <span>ГУСТО • ХОЛОДНО • ШОКОЛАДНО • НАТУРАЛЬНО • ГУСТО • ХОЛОДНО • ШОКОЛАДНО • НАТУРАЛЬНО •</span>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="section-head">
+    <span class="eyebrow">Меню</span>
+    <h2>Выбери свой вкус</h2>
+    <p>Каждый милкшейк взбивается под заказ — не стоит на витрине, не ждёт часами.</p>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section id="made">
+  <div class="made">
+    <div>
+      <span class="eyebrow" style="color:var(--gold)">Процесс</span>
+      <h2>Как рождается один стакан</h2>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><p>Замораживаем настоящее молоко и сливки за 24 часа — это и есть основа густоты, без загустителей.</p></div>
+        <div class="step"><span class="num">02</span><p>Взбиваем с выбранным вкусом ровно 40 секунд — дольше нельзя, шейк начнёт таять.</p></div>
+        <div class="step"><span class="num">03</span><p>Заливаем в стакан по спирали шоколадным или карамельным соусом вручную — рисунок каждый раз разный.</p></div>
+        <div class="step"><span class="num">04</span><p>Венчаем взбитыми сливками, орехами или посыпкой и подаём с трубочкой в течение минуты.</p></div>
+      </div>
+    </div>
+    <div class="made-visual">
+      <div class="glass"><div class="cream-swirl"></div></div>
+      <p class="made-caption">Ровно 450 мл. Ровно свежий. Ровно сейчас.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="section-head">
+    <span class="eyebrow">Отзывы</span>
+    <h2>Что говорят гости стола №2</h2>
+  </div>
+  <div class="reviews">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>Взяла шоколадный с орехами — думала, не осилю одна, но стакан пуст за 10 минут. Очень густо, совсем не приторно.</p>
+      <div class="reviewer"><span class="avatar">А</span> Алина</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>Приходим сюда с дочкой каждые выходные. Она берёт клубничный, я — карамельный. Ни разу не разочаровались.</p>
+      <div class="reviewer"><span class="avatar">Д</span> Дмитрий</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p>Реально видно, что делают руками — шоколад по стенкам у каждого стакана свой. Немного очередь в обед, но того стоит.</p>
+      <div class="reviewer"><span class="avatar">М</span> Мария</div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="section-head">
+    <span class="eyebrow">Заказ</span>
+    <h2>Собери свой заказ</h2>
+    <p>Добавь milkshake в корзину из меню выше и заполни форму — мы свяжемся, чтобы подтвердить заказ.</p>
+  </div>
+  <div class="order-section">
+    <div class="order-summary">
+      <h3 style="margin-bottom:16px;">Ваша корзина</h3>
+      <div id="cartList"><div class="empty-cart">Пока пусто — выберите вкус в меню 🍫</div></div>
+      <div class="cart-total"><span>Итого</span><span id="cartTotal">0 ₽</span></div>
+    </div>
+    <div>
+      <form id="orderForm" onsubmit="return submitOrder(event)">
+        <label for="name">Имя</label>
+        <input type="text" id="name" required placeholder="Как к вам обращаться">
+
+        <label for="phone">Телефон</label>
+        <input type="tel" id="phone" required placeholder="+998 __ ___ __ __">
+
+        <label for="pickup">Способ получения</label>
+        <select id="pickup">
+          <option>Забрать в кафе</option>
+          <option>Доставка</option>
+        </select>
+
+        <label for="comment">Комментарий к заказу</label>
+        <textarea id="comment" rows="3" placeholder="Например: поменьше сливок"></textarea>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Оформить заказ</button>
+        <p class="form-note">Это демо-форма: заказ сохраняется локально в браузере и не отправляется на реальный сервер, пока не подключена платёжная/CRM-система.</p>
+        <div class="success-msg" id="successMsg">Заказ принят! Мы свяжемся с вами по указанному телефону для подтверждения.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Стол №2 Milkshakes</h4>
+      <p style="max-width:320px; font-size:0.9rem;">Небольшая шейк-станция в углу кафе — та самая, где всегда очередь к столику номер два.</p>
+    </div>
+    <div>
+      <h4>Меню</h4>
+      <ul><li><a href="#menu">Все вкусы</a></li><li><a href="#made">Как готовим</a></li><li><a href="#reviews">Отзывы</a></li></ul>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <ul><li>Ежедневно 9:00–21:00</li><li>+998 90 000 00 00</li><li>hello@table2shakes.uz</li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Стол №2 Milkshakes</span>
+    <span>Сделано с любовью и взбитыми сливками</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const FLAVORS = [
+  {id:'choc', name:'Двойной шоколад', desc:'Молочный + тёмный шоколад, дроблёный орех, взбитые сливки', price:38000, emoji:'🍫', bg:'linear-gradient(135deg,#6b4226,#3a2418)', tags:['Хит']},
+  {id:'straw', name:'Клубника со сливками', desc:'Свежая клубника, ваниль, клубничный соус', price:34000, emoji:'🍓', bg:'linear-gradient(135deg,#f2b6c1,#c23b4b)', tags:['Свежий']},
+  {id:'caramel', name:'Солёная карамель', desc:'Карамельный соус, морская соль, взбитые сливки', price:36000, emoji:'🍯', bg:'linear-gradient(135deg,#e3b166,#a9702f)', tags:[]},
+  {id:'mint', name:'Мятный шоколад', desc:'Мятный сироп, шоколадная крошка, зелёная свежесть', price:36000, emoji:'🌿', bg:'linear-gradient(135deg,#a9d3b3,#4f8062)', tags:['Освежает']},
+  {id:'banana', name:'Банан-нутелла', desc:'Банан, ореховая паста, карамелизированные орехи', price:39000, emoji:'🍌', bg:'linear-gradient(135deg,#f2d98a,#c98a2b)', tags:['Новинка']},
+  {id:'oreo', name:'Печенье и крем', desc:'Крошка печенья, ванильный крем, шоколадная крошка сверху', price:37000, emoji:'🍪', bg:'linear-gradient(135deg,#cfc3b5,#5b4636)', tags:['Хит']},
+];
+
+let cart = [];
+
+/* ---------------- RENDER MENU ---------------- */
+function renderMenu(){
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = FLAVORS.map(f => `
+    <div class="flavor-card">
+      <div class="swatch" style="background:${f.bg}">${f.emoji}</div>
+      <div class="tag-row">${f.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <h3>${f.name}</h3>
+      <p style="font-size:0.88rem; color:var(--cocoa-2);">${f.desc}</p>
+      <div class="price-row">
+        <span class="price">${f.price.toLocaleString('ru-RU')} сум</span>
+        <button class="add-btn" onclick="addToCart('${f.id}')">В корзину</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ---------------- CART LOGIC ---------------- */
+function addToCart(id){
+  const flavor = FLAVORS.find(f=>f.id===id);
+  const existing = cart.find(c=>c.id===id);
+  if(existing){ existing.qty++; } else { cart.push({...flavor, qty:1}); }
+  saveCart();
+  renderCart();
+  showToast(`${flavor.name} добавлен в корзину`);
+}
+
+function removeFromCart(id){
+  cart = cart.filter(c=>c.id!==id);
+  saveCart();
+  renderCart();
+}
+
+function saveCart(){
+  try{ localStorage.setItem('shake_cart', JSON.stringify(cart)); }catch(e){}
+}
+
+function loadCart(){
+  try{
+    const raw = localStorage.getItem('shake_cart');
+    if(raw) cart = JSON.parse(raw);
+  }catch(e){ cart = []; }
+}
+
+function renderCart(){
+  const list = document.getElementById('cartList');
+  const totalEl = document.getElementById('cartTotal');
+  const countEl = document.getElementById('cartCount');
+  const submitBtn = document.getElementById('submitBtn');
+
+  countEl.textContent = cart.reduce((s,c)=>s+c.qty,0);
+
+  if(cart.length === 0){
+    list.innerHTML = '<div class="empty-cart">Пока пусто — выберите вкус в меню 🍫</div>';
+    totalEl.textContent = '0 ₽'.replace('₽','сум');
+    if(submitBtn) submitBtn.disabled = true;
+    return;
+  }
+  if(submitBtn) submitBtn.disabled = false;
+
+  list.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <span>${c.emoji} ${c.name} × ${c.qty}</span>
+      <span style="display:flex; align-items:center; gap:12px;">
+        ${(c.price*c.qty).toLocaleString('ru-RU')} сум
+        <button class="remove" onclick="removeFromCart('${c.id}')">убрать</button>
+      </span>
+    </div>
+  `).join('');
+
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  totalEl.textContent = total.toLocaleString('ru-RU') + ' сум';
+}
+
+function showToast(msg){
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 2200);
+}
+
+function toggleCart(open){
+  document.getElementById('overlay').classList.toggle('show', open);
+  if(open) document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------------- ORDER FORM (demo, no real backend) ---------------- */
+function submitOrder(e){
+  e.preventDefault();
+  if(cart.length === 0){
+    showToast('Сначала добавьте милкшейк в корзину');
+    return false;
+  }
+  const order = {
+    name: document.getElementById('name').value,
+    phone: document.getElementById('phone').value,
+    pickup: document.getElementById('pickup').value,
+    comment: document.getElementById('comment').value,
+    items: cart,
+    total: cart.reduce((s,c)=>s+c.price*c.qty,0),
+    date: new Date().toISOString()
+  };
+
+  // Демо-хранение "заказов" в localStorage — заменить на fetch() к своему API/CRM
+  try{
+    const orders = JSON.parse(localStorage.getItem('shake_orders') || '[]');
+    orders.push(order);
+    localStorage.setItem('shake_orders', JSON.stringify(orders));
+  }catch(err){ console.error(err); }
+
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('orderForm').reset();
+  cart = [];
+  saveCart();
+  renderCart();
+  showToast('Заказ оформлен 🎉');
+  return false;
+}
+
+/* ---------------- INIT ---------------- */
+renderMenu();
+loadCart();
+renderCart();
+</script>
+
+</body>
+</html>
